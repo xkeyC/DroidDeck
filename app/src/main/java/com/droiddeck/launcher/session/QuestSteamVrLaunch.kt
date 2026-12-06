@@ -4,8 +4,8 @@ import android.content.Context
 import java.io.File
 
 /**
- * On a Quest, SteamVR has to run inside the immersive activity. A launch from Steam's library happens in the
- * guest, so the guest's SteamVR helper leaves a request in the shared runtime directory for the session to act on.
+ * On an immersive headset ([XrHeadsets]), SteamVR has to run inside the immersive activity. A launch from Steam's library
+ * happens in the guest, so the guest's SteamVR helper leaves a request in the shared runtime directory for the session to act on.
  */
 object QuestSteamVrLaunch {
     private const val DIR = ".wayland-rt/droiddeck-steamvr"
@@ -15,7 +15,7 @@ object QuestSteamVrLaunch {
     fun publish(context: Context) {
         val dir = File(context.filesDir, DIR)
         val marker = File(dir, MARKER)
-        if (!QuestExperimental.isSupported()) {
+        if (!XrHeadsets.isImmersive()) {
             marker.delete()
             return
         }
@@ -31,5 +31,5 @@ object QuestSteamVrLaunch {
     }
 
     fun takeRequest(context: Context): Boolean =
-        QuestExperimental.isSupported() && File(context.filesDir, "$DIR/$REQUEST").delete()
+        XrHeadsets.isImmersive() && File(context.filesDir, "$DIR/$REQUEST").delete()
 }

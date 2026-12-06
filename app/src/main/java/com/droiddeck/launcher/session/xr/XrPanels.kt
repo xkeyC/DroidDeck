@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.droiddeck.launcher.R
 import com.droiddeck.launcher.agent.AgentHost
-import com.droiddeck.launcher.session.QuestExperimental
+import com.droiddeck.launcher.session.XrHeadsets
 import com.droiddeck.launcher.ui.AgentPage
 import com.droiddeck.launcher.ui.AgentPet
 import com.droiddeck.launcher.ui.DroidDeckTheme
@@ -121,7 +121,7 @@ internal object XrPanels {
     private val pcKeyboard = mutableStateOf(false)
 
     fun gateOpen(model: String, device: String, manufacturer: String, immersive: Boolean) =
-        immersive && QuestExperimental.supported(model, device, manufacturer)
+        immersive && XrHeadsets.immersive(model, device, manufacturer)
 
     fun setMenuHost(menu: XrMenuHost?) {
         menuHost = menu?.let { WeakReference(it) }
@@ -134,7 +134,7 @@ internal object XrPanels {
 
     /** Main thread: the immersive view handed over its buffers. */
     fun attach(layers: XrLayerSource, state: ByteBuffer, control: ByteBuffer) {
-        if (!QuestExperimental.isSupported()) return
+        if (!XrHeadsets.isImmersive()) return
         synchronized(lock) {
             source = layers
             host = XrHost(state, control)

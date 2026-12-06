@@ -1680,7 +1680,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
                 com.droiddeck.launcher.glasses.GlassesMenuMirror.recenter()
             },
             steamVr = steamVrStatus,
-            immersiveSteamVr = com.droiddeck.launcher.session.QuestExperimental.isSupported(),
+            immersiveSteamVr = com.droiddeck.launcher.session.XrHeadsets.isImmersive(),
             onSteamVr = { action -> steamVrAction(action) },
             textureAnisotropy = if (drawerGameProfileId == null) textureAnisotropy else drawerTextureAnisotropy,
             textureLodBias = if (drawerGameProfileId == null) textureLodBias else drawerTextureLodBias,
@@ -6679,7 +6679,7 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
         if (CompositorHost.isStarted) applyFrameGen(force = true)
         applyFollowOrientation(resources.configuration)
         uiHandler.removeCallbacks(questSteamVrRequest)
-        if (com.droiddeck.launcher.session.QuestExperimental.isSupported()) uiHandler.post(questSteamVrRequest)
+        if (com.droiddeck.launcher.session.XrHeadsets.isImmersive()) uiHandler.post(questSteamVrRequest)
         if (runtimeRemovalBlocked) return
         sessionFullscreenMode = SessionPrefs.sessionFullscreenMode(this)
         if (!pipUi && !isInPictureInPictureMode) applySessionFullscreen()
@@ -6812,8 +6812,10 @@ class SessionActivity : ComponentActivity(), SurfaceHolder.Callback, com.droidde
     }
 
     private fun steamVrAction(action: String) {
-        if (action == "start" && com.droiddeck.launcher.session.QuestExperimental.isSupported()) {
-            startActivity(android.content.Intent(this, QuestXrActivity::class.java))
+        if (action == "start" && com.droiddeck.launcher.session.XrHeadsets.isImmersive()) {
+            val immersive = if (com.droiddeck.launcher.session.XrHeadsets.isPico()) PicoXrActivity::class.java
+                else QuestXrActivity::class.java
+            startActivity(android.content.Intent(this, immersive))
             return
         }
         val request = ++steamVrRequestGeneration

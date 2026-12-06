@@ -14,7 +14,7 @@ import com.droiddeck.launcher.session.xr.XrPanels
 import com.droiddeck.launcher.wayland.CompositorHost
 import com.droiddeck.launcher.wayland.WaylandCompositor
 
-class QuestXrActivity : NativeActivity(), XrLayerSource {
+open class QuestXrActivity : NativeActivity(), XrLayerSource {
     private var steamVrStarted = false
     @Volatile private var closing = false
     @Volatile private var steamVrStatus = SteamVr.Status.UNAVAILABLE
